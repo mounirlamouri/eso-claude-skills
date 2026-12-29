@@ -4,7 +4,7 @@ A Claude Code plugin that bundles skills for writing **Elder Scrolls Online (ESO
 
 ## What's inside
 
-A single plugin, `eso-addon-dev`, containing 9 skills:
+A single plugin, `eso-addon-dev`, containing 11 skills:
 
 | Skill | Loads when you're… |
 |---|---|
@@ -16,6 +16,8 @@ A single plugin, `eso-addon-dev`, containing 9 skills:
 | `async` | Writing non-blocking work — chunking, frame-budget discipline, choosing among `LibAsync` / `RegisterForUpdate` / `zo_callLater`. |
 | `console` | Porting to or targeting PS5 / Xbox Series — `.addon` manifest, PC/Console folders, gamepad UI, the shared memory/CPU budget, SavedVariables quota, ForceConsoleFlow testing, Bethesda.net publishing. |
 | `libraries` | Picking dependencies — decision guide for the common `Lib*` packages. |
+| `esoui-description` | Writing the ESOUI page text, change log and captions: structure, dependencies, credits, AI disclosure, source and license. |
+| `esoui-upload` | Publishing or updating an addon on ESOUI, through the web form or the update API, without handing the steps back to you. |
 | `api-lookup` | Looking up exact function signatures, event constants, scenes, fragments — points Claude at a local clone of `github.com/esoui/esoui`. |
 
 ## Install
@@ -57,7 +59,7 @@ Point Claude at the clone path the first time you use it; the skill remembers no
 ## Design notes
 
 - **Patterns over API mirrors.** Skills teach idiom and judgment ("when to reach for which library", "what trips people up with SavedVariables migration"). They do *not* enumerate API functions, event constants, or enum values — that information lives in `github.com/esoui/esoui` and is refreshed every patch.
-- **GitHub is the only authoritative source skills consult.** The community wiki (`wiki.esoui.com`) is a useful human reference but blocks programmatic fetch (HTTP 403). The forum API dumps are mirrored in the source repo. Skills are instructed never to fetch them.
+- **GitHub is the only authoritative source skills consult.** The community wiki (`wiki.esoui.com`) is a useful human reference but blocks programmatic fetch (HTTP 403). The forum API dumps are mirrored in the source repo. Skills are instructed never to fetch them. The one exception is `esoui-upload`, which uses the ESOUI upload pages in your own signed-in browser, or the ESOUI update API with your token.
 
 ## Further reading (for humans)
 
@@ -68,6 +70,7 @@ These are useful if you're a human reading docs, but the skills don't and should
 - [APIVersion history](https://wiki.esoui.com/APIVersion) — what's in each patch.
 - [ESOUI forums: Tutorials & Other Helpful Info](https://www.esoui.com/forums/forumdisplay.php?f=172) — Dan Batson's per-patch API dumps live here.
 - [How to update your addon for console](https://wiki.esoui.com/How_to_update_your_addon_for_console) and [Console AddOns -> Search & Upload @Bethesda.net](https://www.esoui.com/forums/showthread.php?t=11220) — the community references the `console` skill was distilled from.
+- [ESOUI upload rules and best practices](https://www.esoui.com/forums/showthread.php?t=10790) and [ESOUI AddOn update API](https://www.esoui.com/forums/showpost.php?p=28513&postcount=1) — what the `esoui-description` and `esoui-upload` skills were distilled from.
 - [github.com/esoui/esoui](https://github.com/esoui/esoui) — the official UI Lua source mirror, refreshed per patch. **This is what `api-lookup` skill points at.**
 
 ## Source addons
