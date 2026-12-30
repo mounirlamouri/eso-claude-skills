@@ -35,7 +35,7 @@ Use this order, and leave out any section with nothing to say:
 7. **Limits**: PC only, languages, gamepad mode not tested, what the game doesn't let addons do.
 8. **Dependencies**: required, then optional. See §3.
 9. **Credits**: whenever they apply. See §4.
-10. **AI disclosure**: when AI was used. See §5.
+10. **AI disclosure**: when AI was used, at the bottom, just before the source line. See §5.
 11. **Source code, issues and license**: one line.
 
 Most popular pages are 1,000 to 5,000 characters. Large ones (Combat Metrics, AwesomeGuildStore) add an FAQ, which is worth doing once the same question has come up twice in the comments. Libraries are different: their readers are developers, so lead with what the library provides and a short code example.
@@ -72,8 +72,9 @@ If AI helped write the addon, say so in one short paragraph:
 
 - **Don't name the tool.** Which assistant it was is a detail to the reader.
 - **The second sentence is a claim by the author, so it must be true.** Ask the first time you use it for an addon. Don't write it on their behalf.
-- **ESOUI asks for it at the beginning of the description** whenever AI was used in creating the addon. It's optional only when AI was limited to research and ideas and the author wrote, reviewed and tested the final code themselves. Reviewing code that an assistant wrote doesn't meet that. An author may still choose to put it near the end, as the template does, but tell them it isn't where the rules ask for it.
-- **If the author can't vouch for the generated code**, the disclosure is mandatory: put it at the very top and drop the second sentence.
+- **Put it at the bottom**, just before the source and license line. The page opens with what the addon does for the player, and the disclosure is there for whoever looks for it. ESOUI's rules ask for it at the beginning, so a moderator may bring it up. Don't move it up on your own: that's the author's decision.
+- **Don't leave it out** when an assistant wrote any of the code, even if the author reviewed it all. ESOUI makes it optional only when AI was limited to research and ideas, and the author wrote, reviewed and tested the final code themselves.
+- **If the author can't vouch for the generated code**, drop the second sentence.
 
 ## 6. Source and license
 
@@ -175,7 +176,7 @@ The same addon is described in several places. After changing one, check the res
 - [ ] Every `DependsOn` entry is listed and linked.
 - [ ] Commands, defaults and limits match the code.
 - [ ] Credits are given or confirmed unnecessary.
-- [ ] The AI disclosure is there if it applies, names no tool, and the author stands behind it.
+- [ ] The AI disclosure is there if it applies, at the bottom, names no tool, and the author stands behind it.
 - [ ] The source URL works and the license matches `LICENSE`.
 - [ ] BBCode tags are balanced and paragraphs aren't wrapped.
 
